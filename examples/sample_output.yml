@@ -1,0 +1,43 @@
+version: 0.1.1
+kind: app
+app:
+  name: "社内FAQチャットボット"
+  description: "社内FAQ専用チャットボット。ナレッジベースから関連情報を検索して、正確な回答を提供します。"
+  mode: chat
+  icon: "🤖"
+  icon_background: "#FFEAD5"
+model_config:
+  provider: "openai"
+  name: "gpt-3.5-turbo"
+  mode: chat
+  completion_params:
+    temperature: 0.7
+    max_tokens: 1024
+  pre_prompt: "You are a helpful assistant."
+user_input_form:
+  - text-input:
+      label: Message
+      variable: query
+      required: true
+      max_length: 2000
+additional_features:
+  opening_statement: "こんにちは！何かお手伝いできることはありますか?"
+  suggested_questions:
+    - どんなことができますか?
+    - 使い方を教えてください
+  suggested_questions_after_answer:
+    enabled: false
+  speech_to_text:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    voice: ""
+    language: ""
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    enabled: false
+  annotation_reply:
+    enabled: false
+  file_upload:
+    enabled: false

@@ -1,0 +1,42 @@
+version: 0.1.1
+kind: app
+app:
+  name: "{app_name}"
+  description: "{app_description}"
+  mode: chat
+  icon: "{app_icon}"
+  icon_background: "{app_icon_background}"
+model_config:
+  provider: "{model_provider}"
+  name: "{model_name}"
+  mode: chat
+  completion_params:
+    temperature: {temperature}
+    max_tokens: {max_tokens}
+  pre_prompt: "{system_prompt}"
+user_input_form:
+  - text-input:
+      label: Message
+      variable: query
+      required: true
+      max_length: 2000
+additional_features:
+  opening_statement: "{opening_statement}"
+  suggested_questions:
+{suggested_questions}
+  suggested_questions_after_answer:
+    enabled: false
+  speech_to_text:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    voice: ""
+    language: ""
+  retriever_resource:
+    enabled: {retriever_enabled}
+  sensitive_word_avoidance:
+    enabled: false
+  annotation_reply:
+    enabled: false
+  file_upload:
+    enabled: false
